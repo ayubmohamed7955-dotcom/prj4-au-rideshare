@@ -25,9 +25,14 @@ public class BookingController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize]
     public ActionResult<IEnumerable<Booking>> HentAlle()
     {
-        return Ok(_bookingRepository.HentAlle());
+        var brugerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var mine = _bookingRepository.HentAlle().Where(b =>
+            b.PassagerId == brugerId ||
+            _turRepository.HentPaaId(b.TurId)?.ChauffoerId == brugerId);
+        return Ok(mine);
     }
 
     [HttpPost]
