@@ -25,3 +25,10 @@ public class OpretBrugerRequest
     public string Email { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
 }
+
+/// Det, andre brugere må se om en bruger. Indeholder ikke e-mail.
+public record BrugerVisning(int Id, string Navn, bool ErChauffoer)
+{
+    public static BrugerVisning Fra(Bruger bruger) =>
+        new(bruger.Id, bruger.Navn, bruger.ErChauffoer);
+}
