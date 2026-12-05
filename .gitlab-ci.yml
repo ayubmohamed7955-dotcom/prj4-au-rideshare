@@ -1,5 +1,6 @@
 stages:
   - build
+  - test
 
 build_backend:
   stage: build
@@ -15,4 +16,11 @@ build_frontend:
   script:
     - cd Frontend
     - npm ci
-    - npm run build 
+    - npm run build
+
+test_backend:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+  script:
+    - cd AuRideShare.Tests
+    - dotnet test --configuration Release --logger "console;verbosity=normal"
