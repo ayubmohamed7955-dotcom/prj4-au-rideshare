@@ -34,18 +34,18 @@ public class BrugerController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<IEnumerable<Bruger>> HentAlle()
+    public ActionResult<IEnumerable<BrugerVisning>> HentAlle()
     {
-        return Ok(_brugerRepository.HentAlle());
+        return Ok(_brugerRepository.HentAlle().Select(BrugerVisning.Fra).ToList());
     }
 
     [HttpGet("{id}")]
-    public ActionResult<Bruger> HentPaaId(int id)
+    public ActionResult<BrugerVisning> HentPaaId(int id)
     {
         var bruger = _brugerRepository.HentPaaId(id);
         if (bruger is null) return NotFound();
 
-        return Ok(bruger);
+        return Ok(BrugerVisning.Fra(bruger));
     }
 
     [HttpPost]
