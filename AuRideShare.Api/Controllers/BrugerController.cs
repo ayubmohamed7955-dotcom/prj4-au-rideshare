@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using System.Net.Mail;
+using System.Security.Claims;
 
 namespace AuRideShare.Api.Controllers;
 
@@ -58,6 +59,11 @@ public class BrugerController : ControllerBase
             string.IsNullOrWhiteSpace(request.Password))
         {
             return BadRequest("Navn, email og password skal udfyldes.");
+        }
+
+        if (request.Password.Length < 6)
+        {
+            return BadRequest("Password skal være mindst 6 tegn.");
         }
 
         var email = request.Email.Trim().ToLowerInvariant();
@@ -127,6 +133,9 @@ public class BrugerController : ControllerBase
     [HttpPatch("{id}/bliv-chauffoer")]
     public IActionResult BlivChauffoer(int id)
     {
+        var brugerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        if (brugerId != id) return Forbid();
+
         var lykkedes = _brugerRepository.GoerTilChauffoer(id);
         if (!lykkedes) return NotFound();
 
