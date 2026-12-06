@@ -16,7 +16,7 @@ services:
       - key: RESEND_API_KEY
         sync: false
       - key: MAIL_FROM
-        value: AU RideShare <onboarding@resend.dev>
+        value: AU RideShare <noreply@au-rideshare.dk>
       - key: FRONTEND_URL
         value: https://au-rideshare-frontend.onrender.com
 

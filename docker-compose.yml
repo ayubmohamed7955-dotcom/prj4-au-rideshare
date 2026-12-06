@@ -23,7 +23,7 @@ services:
       ConnectionStrings__RideShare: Host=postgres;Port=5432;Database=rideshare;Username=rideshare;Password=rideshare_dev
       Jwt__Key: local-development-key-change-before-production
       RESEND_API_KEY: ${RESEND_API_KEY}
-      MAIL_FROM: "AU RideShare <onboarding@resend.dev>"
+      MAIL_FROM: "AU RideShare <noreply@au-rideshare.dk>"   
       FRONTEND_URL: http://localhost:5173
     ports:
       - "5000:8080"
