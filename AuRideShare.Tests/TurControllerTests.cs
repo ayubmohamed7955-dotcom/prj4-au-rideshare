@@ -52,6 +52,23 @@ public class TurControllerTests
         Assert.IsType<BadRequestObjectResult>(svar.Result);
     }
 
+    [Theory]
+    [InlineData("", "Katrinebjerg")]
+    [InlineData("Skødstrup", "")]
+    [InlineData("  ", "  ")]
+    public void OpretTur_UdenStartEllerSlut_Afvises(string start, string slut) // UC2 undtagelse 3b
+    {
+        var chauffoer = _brugere.Opret(new Bruger { Navn = "C", Email = "c@post.au.dk", ErChauffoer = true });
+        var anmodning = Anmodning(chauffoer.Id);
+        anmodning.StartLokation = start;
+        anmodning.SlutLokation = slut;
+
+        var svar = Controller(chauffoer.Id).OpretTur(anmodning);
+
+        Assert.IsType<BadRequestObjectResult>(svar.Result);
+        Assert.Empty(_ture.Ture);
+    }
+
     [Fact]
     public void OpretTur_PaaEnAndenBrugersVegne_Forbydes() // SE.2
     {

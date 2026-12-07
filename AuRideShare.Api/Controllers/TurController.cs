@@ -54,6 +54,11 @@ public class TurController : ControllerBase
         {
             return BadRequest("Der skal være mindst ét ledigt sæde.");
         }
+        if (string.IsNullOrWhiteSpace(request.StartLokation) ||
+            string.IsNullOrWhiteSpace(request.SlutLokation))
+        {
+            return BadRequest("Turen skal have både start og slut.");
+        }
 
         var tur = new Tur
         {
