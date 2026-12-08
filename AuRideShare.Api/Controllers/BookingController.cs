@@ -79,10 +79,10 @@ public class BookingController : ControllerBase
             return BadRequest("Bookingen er allerede behandlet.");
         }
 
-        var saedeReserveret = _turRepository.NedsaetLedigeSaeder(booking.TurId);
-        if (!saedeReserveret) return BadRequest("Der er ikke flere ledige sæder på turen.");
+        // Pladsen reserveres og bookingen accepteres i én transaktion (R.1).
+        var accepteret = _bookingRepository.Accepter(id, booking.TurId);
+        if (!accepteret) return BadRequest("Der er ikke flere ledige sæder på turen.");
 
-        _bookingRepository.OpdaterStatus(id, BookingStatus.Accepteret);
         return NoContent();
     }
 
@@ -98,8 +98,9 @@ public class BookingController : ControllerBase
             return BadRequest("Bookingen er allerede behandlet.");
         }
 
-        var lykkedes = _bookingRepository.OpdaterStatus(id, BookingStatus.Afvist);
-        if (!lykkedes) return NotFound();
+        // Afvisningen er betinget af, at bookingen stadig afventer (se Afvis i BookingRepository).
+        var afvist = _bookingRepository.Afvis(id);
+        if (!afvist) return BadRequest("Bookingen er allerede behandlet.");
 
         return NoContent();
     }

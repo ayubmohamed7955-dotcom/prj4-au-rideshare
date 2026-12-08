@@ -12,10 +12,11 @@ public class BookingControllerTests
 
     private readonly FakeBrugerRepository _brugere = new();
     private readonly FakeTurRepository _ture = new();
-    private readonly FakeBookingRepository _bookinger = new();
+    private readonly FakeBookingRepository _bookinger;
 
     public BookingControllerTests()
     {
+        _bookinger = new FakeBookingRepository(_ture);
         _brugere.Opret(new Bruger { Navn = "Chauffør", Email = "c@post.au.dk", ErChauffoer = true });
         _brugere.Opret(new Bruger { Navn = "Passager", Email = "p@post.au.dk" });
         _brugere.Opret(new Bruger { Navn = "Anden", Email = "a@post.au.dk" });

@@ -47,18 +47,14 @@ public class FakeTurRepository : ITurRepository
         Ture.Add(tur);
         return tur;
     }
-
-    public bool NedsaetLedigeSaeder(int turId)
-    {
-        var tur = HentPaaId(turId);
-        if (tur is null || tur.AntalLedigeSaeder <= 0) return false;
-        tur.AntalLedigeSaeder--;
-        return true;
-    }
 }
 
 public class FakeBookingRepository : IBookingRepository
 {
+    private readonly FakeTurRepository _ture;
+
+    public FakeBookingRepository(FakeTurRepository? ture = null) => _ture = ture ?? new FakeTurRepository();
+
     public List<Booking> Bookinger { get; } = new();
 
     public IEnumerable<Booking> HentAlle() => Bookinger;
@@ -74,11 +70,23 @@ public class FakeBookingRepository : IBookingRepository
         return booking;
     }
 
-    public bool OpdaterStatus(int id, BookingStatus nyStatus)
+    public bool Afvis(int bookingId)
     {
-        var booking = HentPaaId(id);
-        if (booking is null) return false;
-        booking.Status = nyStatus;
+        var booking = HentPaaId(bookingId);
+        if (booking is null || booking.Status != BookingStatus.Afventer) return false;
+        booking.Status = BookingStatus.Afvist;
+        return true;
+    }
+
+    public bool Accepter(int bookingId, int turId)
+    {
+        var booking = HentPaaId(bookingId);
+        var tur = _ture.HentPaaId(turId);
+        if (booking is null || tur is null) return false;
+        if (booking.Status != BookingStatus.Afventer || tur.AntalLedigeSaeder <= 0) return false;
+
+        tur.AntalLedigeSaeder--;
+        booking.Status = BookingStatus.Accepteret;
         return true;
     }
 }

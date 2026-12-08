@@ -9,7 +9,6 @@ public interface ITurRepository
     IEnumerable<Tur> HentAlle();
     Tur? HentPaaId(int id);
     Tur Opret(Tur tur);
-    bool NedsaetLedigeSaeder(int turId);
 }
 
 public class EfTurRepository : ITurRepository
@@ -27,16 +26,5 @@ public class EfTurRepository : ITurRepository
         _db.Ture.Add(tur);
         _db.SaveChanges();
         return tur;
-    }
-
-    /// Trækker ét ledigt sæde fra.
-    public bool NedsaetLedigeSaeder(int turId)
-    {
-        var tur = _db.Ture.Find(turId);
-        if (tur is null || tur.AntalLedigeSaeder <= 0) return false;
-
-        tur.AntalLedigeSaeder--;
-        _db.SaveChanges();
-        return true;
     }
 }
