@@ -24,3 +24,10 @@ test_backend:
   script:
     - cd AuRideShare.Tests
     - dotnet test --configuration Release --logger "console;verbosity=normal"
+
+test_integration:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+  script:
+    - cd AuRideShare.IntegrationTests
+    - dotnet test --configuration Release --logger "console;verbosity=normal"

@@ -77,7 +77,15 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<RideShareDbContext>();
-    db.Database.Migrate();
+    if (db.Database.IsNpgsql())
+    {
+        db.Database.Migrate();
+    }
+    else
+    {
+        // Integrationstestene kører mod SQLite i hukommelsen, hvor tabellerne oprettes direkte ud fra modellen.
+        db.Database.EnsureCreated();
+    }
 }
 
 app.UseCors("TillladFrontend");
@@ -121,3 +129,6 @@ static string GetDatabaseConnectionString(string? configuredConnectionString)
 
     return connectionStringBuilder.ConnectionString;
 }
+
+// Gør Program synlig for integrationstestene (WebApplicationFactory<Program>).
+public partial class Program { }
